@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoBot - Your Eco-Friendly Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-leaf"></i> EcoBot</h1>
+            <p>Your AI-powered eco-conscious assistant</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul class="nav-tabs">
+                <li><a href="#" class="tab-link active" data-tab="chat">
+                        <i class="fas fa-comments"></i> Chat
+                    </a></li>
+                <li><a href="#" class="tab-link" data-tab="tips">
+                        <i class="fas fa-lightbulb"></i> Tips
+                    </a></li>
+                <li><a href="#" class="tab-link" data-tab="recycling">
+                        <i class="fas fa-recycle"></i> Recycling
+                    </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Chat Tab -->
+        <div id="chat" class="tab-content active">
+            <div class="chat-section">
+                <h2><i class="fas fa-robot"></i> Chat with EcoBot</h2>
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot-message">
+                            <div class="message-content">
+                                <i class="fas fa-leaf"></i>
+                                <span>Hello! I'm EcoBot, your AI-powered sustainability assistant. I have extensive
+                                    knowledge about energy conservation, recycling, sustainable transportation, water
+                                    conservation, eco-friendly food choices, and green living. Ask me anything about
+                                    living more sustainably! 🌱</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <input type="text" id="chatInput" placeholder="Ask me about eco-friendly tips..."
+                            maxlength="500">
+                        <button id="sendButton"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                    <div class="suggestion-chips" id="suggestionChips">
+                        <button class="chip"
+                            onclick="sendMessage('How can I reduce my home energy consumption?')">Energy
+                            Saving</button>
+                        <button class="chip" onclick="sendMessage('What are the best recycling practices?')">Recycling
+                            Guide</button>
+                        <button class="chip" onclick="sendMessage('Tell me about sustainable transportation')">Green
+                            Transport</button>
+                        <button class="chip" onclick="sendMessage('How can I conserve water at home?')">Water
+                            Conservation</button>
+                        <button class="chip" onclick="sendMessage('What foods are most sustainable?')">Sustainable
+                            Food</button>
+                        <button class="chip" onclick="sendMessage('How do I start living zero waste?')">Zero Waste
+                            Tips</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tips Tab -->
+        <div id="tips" class="tab-content">
+            <div class="tips-section">
+                <h2><i class="fas fa-lightbulb"></i> Sustainability Tips</h2>
+
+                <div class="category-filters">
+                    <button class="filter-btn active" onclick="filterTips('all')">All Tips</button>
+                    <button class="filter-btn" onclick="filterTips('energy')">Energy</button>
+                    <button class="filter-btn" onclick="filterTips('transportation')">Transport</button>
+                    <button class="filter-btn" onclick="filterTips('waste')">Waste</button>
+                    <button class="filter-btn" onclick="filterTips('water')">Water</button>
+                    <button class="filter-btn" onclick="filterTips('food')">Food</button>
+                </div>
+
+                <div class="random-tip-section">
+                    <button id="randomTipBtn" class="random-tip-btn">
+                        <i class="fas fa-dice"></i> Get Random Tip
+                    </button>
+                </div>
+
+                <div class="tips-grid" id="tipsGrid">
+                    <!-- Tips will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Recycling Tab -->
+        <div id="recycling" class="tab-content">
+            <div class="recycling-section">
+                <h2><i class="fas fa-recycle"></i> Recycling Centers</h2>
+
+                <div class="recycling-info">
+                    <div class="info-card">
+                        <h3><i class="fas fa-info-circle"></i> Why Recycle?</h3>
+                        <p>Recycling helps reduce waste, conserve natural resources, save energy, and protect the
+                            environment. Every item you recycle makes a difference!</p>
+                    </div>
+                </div>
+
+                <div class="recycling-centers" id="recyclingCenters">
+                    <!-- Recycling centers will be loaded here -->
+                </div>
+
+                <div class="recycling-guidelines">
+                    <h3><i class="fas fa-list-check"></i> Recycling Guidelines</h3>
+                    <div class="guidelines-grid">
+                        <div class="guideline-item">
+                            <i class="fas fa-bottle-water"></i>
+                            <h4>Plastic</h4>
+                            <p>Clean containers, remove caps, check recycling numbers 1-7</p>
+                        </div>
+                        <div class="guideline-item">
+                            <i class="fas fa-newspaper"></i>
+                            <h4>Paper</h4>
+                            <p>Keep dry, remove staples, no wax-coated paper</p>
+                        </div>
+                        <div class="guideline-item">
+                            <i class="fas fa-wine-glass"></i>
+                            <h4>Glass</h4>
+                            <p>Rinse clean, separate by color, remove metal lids</p>
+                        </div>
+                        <div class="guideline-item">
+                            <i class="fas fa-cog"></i>
+                            <h4>Metal</h4>
+                            <p>Clean cans and foil, magnetic and non-magnetic metals</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 EcoBot - Helping you live sustainably 🌱</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
